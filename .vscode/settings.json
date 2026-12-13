@@ -1,0 +1,5 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["todi18n-*.json"], "url": "./schema/todi18n-translations.schema.json" }
+  ]
+}

@@ -10,7 +10,7 @@ This repository only collects them: a maintainer checks each file and bakes it i
 3. Fork this repository, put the file at `submissions/CODE/todi18n-CODE.json`, open a pull request and tick the licence box.
    No git? Open an issue and attach the file (zip it if GitHub refuses the extension).
 
-A check runs on every pull request: it rejects files that are not valid translation files. Details and the editor rules:
+A check runs on every pull request against [`schema/todi18n-translations.schema.json`](schema/todi18n-translations.schema.json) and a few more rules (the folder matches the file's language, no key twice). Editors that read JSON Schema (VS Code with this folder open) check the file as you type. Details and the editor rules:
 [docs/TRANSLATING.md](https://github.com/todi18n/TODi18n/blob/main/docs/TRANSLATING.md). Language codes:
 [TRANSLATORS.md](https://github.com/todi18n/TODi18n/blob/main/TRANSLATORS.md).
 

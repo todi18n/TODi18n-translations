@@ -4,11 +4,19 @@
 Usage: python3 -I tools/validate_submission.py [DIR]     (DIR defaults to submissions)
 
 The game's own importer and `bake_translations` do the full check (keys against the registry, letters against the language's table);
-this one rejects what is plainly not a translation file, so a pull request fails early.
+this one rejects what is plainly not a translation file, so a pull request fails early. The shape is described by
+schema/todi18n-translations.schema.json (checked here when the `jsonschema` package is installed).
 """
 import json
 import sys
 from pathlib import Path
+
+try:                                    # optional: CI installs it; without it only the checks below run
+    import jsonschema
+except ImportError:
+    jsonschema = None
+
+SCHEMA = Path(__file__).resolve().parent.parent / "schema" / "todi18n-translations.schema.json"
 
 LANGUAGES = {
     "apc", "ar", "arz", "bn", "de", "en-GB", "en-US", "es", "es-MX", "fa", "fr", "ha", "hi", "it", "ja", "jv", "ka", "ko",
@@ -31,6 +39,10 @@ def check(path: Path, code: str) -> list[str]:
         return [f"not valid UTF-8 JSON: {e}"]
     if not isinstance(root, dict):
         return ["the top level must be an object"]
+    if jsonschema:
+        validator = jsonschema.Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8")))
+        for err in sorted(validator.iter_errors(root), key=lambda e: list(e.absolute_path))[:20]:
+            bad.append("schema: " + "/".join(str(x) for x in err.absolute_path) + ": " + err.message[:160])
     if root.get("format") != "todi18n-translations" or root.get("version") != 1:
         bad.append('not a todi18n translations file (format "todi18n-translations", version 1)')
     if root.get("language") != code:
