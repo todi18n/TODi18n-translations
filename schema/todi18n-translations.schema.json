@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/todi18n/translations/main/schema/todi18n-translations.schema.json",
+  "$id": "https://raw.githubusercontent.com/todi18n/TODi18n-translations/main/schema/todi18n-translations.schema.json",
   "title": "todi18n translations",
   "description": "The file written by Configuration mode's Export (todi18n-CODE.json) and read by its Import. Sparse: only the entries a translator changed, each addressed by a key. The game does the full check (keys against the registry, letters against the language's table); this schema describes the shape.",
   "type": "object",
