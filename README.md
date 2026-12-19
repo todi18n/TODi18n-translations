@@ -16,6 +16,6 @@ A check runs on every pull request against [`schema/todi18n-translations.schema.
 
 Later versions of the same file replace the earlier one: send updates as another pull request to the same path.
 
-## Licence
+## License
 
 [MIT](LICENSE). By sending a translation you license it under the same terms. Credit is by GitHub handle, and only if you want it.
